@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import design_gate as g  # noqa: E402
@@ -32,6 +33,14 @@ class DesignGate(unittest.TestCase):
         self.assertEqual(g.missing_answers(review(data_source="")), ["data source"])
         self.assertEqual(g.missing_answers(review(cleanest_way="no")), ["cleanest way"])
         self.assertEqual(g.missing_answers(review()), [])
+
+    def test_a_question_added_later_is_not_asked_of_the_designs_before_it(self):
+        """Every design is read again when its file is changed: a new question would leave all of them open, and the files that are never a small fix locked."""
+        with mock.patch.object(project, "SINCE", {"encapsulation": "2025-06-01"}):
+            for name, left in [("2025-05-31-a-design.md", []), ("2025-06-01-a-design.md", ["encapsulation"]), ("a-design.md", ["encapsulation"])]:
+                self.assertEqual(g.missing_answers(review(encapsulation=""), name), left, name)
+                self.assertEqual(len(g.judge([FILE], {f"{project.DESIGNS}/{name}": review(encapsulation="")}, "")), len(left), name)
+            self.assertEqual(g.missing_answers(review(encapsulation="", decoupling=""), "2025-05-31-a-design.md"), ["decoupling"])
 
     def test_the_first_commit_brings_in_what_was_there(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:

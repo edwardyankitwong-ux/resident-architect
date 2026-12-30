@@ -100,15 +100,17 @@ def text(path):
         return ""
 
 
-def missing_answers(doc):
-    """The questions a document leaves open; every one when it has no review."""
+def missing_answers(doc, name=""):
+    """The questions a document leaves open; every one when it has no review. A question that came later (project.SINCE) is not asked of a design whose
+    name bears an earlier date."""
+    day = re.match(r"\d{4}-\d\d-\d\d", os.path.basename(name))
     m = re.search(r"^## Design review\s*$(.*?)(?=^## |\Z)", doc, re.M | re.S)
     rows = {}
     for line in (m.group(1) if m else "").splitlines():
         cells = [c.strip(" *`") for c in line.strip().strip("|").split("|")]
         if len(cells) >= 2:
             rows[cells[0].lower()] = cells[-1]
-    return [q for q in QUESTIONS if len(rows.get(q, "")) < LEAST]
+    return [q for q in QUESTIONS if len(rows.get(q, "")) < LEAST and not (day and day.group() < project.SINCE.get(q, ""))]
 
 
 def designs(root):
@@ -122,7 +124,7 @@ def uncovered(root, path, docs=None):
     path, gaps = rel(root, path), []
     for n, doc in designs(root) if docs is None else docs:
         if project.names(doc, path):
-            left = missing_answers(doc)
+            left = missing_answers(doc, n)
             if not left:
                 return ""
             gaps.append(f"{n} leaves open: {', '.join(left)}")

@@ -20,10 +20,13 @@ QUESTIONS = {
     "decoupling": "what it is given, and which other part's details it knows (none)",
     "one home per fact": "what exists already and is used, not copied",
     "the next one": "what is edited when the next variant comes",
+    "solid and patterns": "which of the five principles it touches and how it keeps them; the pattern used and the problem that calls for it, or why plain code is enough",
     "cleanest way": "whether this is it; if not, that the user was asked and what they answered",
     "what else": "where else the same applies or is wrong, and what this work leaves out and why; what is left out was said to the user",
     "checked by": "who other than its writer read the design, when, and what they found",
 }
+# a question you add later -> the first day it is asked ("<year>-<month>-<day>"): a design whose name bears an earlier date stays whole without it
+SINCE = {}
 
 # source code: the folders ("." = the whole project) and the endings
 FOLDERS = ["src"]

@@ -3,7 +3,7 @@
 Told to every session and every agent when it starts. What holds each step is named at its end; what nothing holds is a promise, and is said to be one.
 
 1. **Read the rules** in full before code is changed: each session and each agent for itself, and again after the conversation was summarized. (the lock)
-2. **Design first** for a new file, a feature, or anything on the project's list of files that are never a small fix: a document that answers the nine questions of [design-review.md](design-review.md), checked by someone who did not write it.
+2. **Design first** for a new file, a feature, or anything on the project's list of files that are never a small fix: a document that answers the ten questions of [design-review.md](design-review.md), checked by someone who did not write it.
    What it leaves out is said to the user before building. A change that gives other numbers is measured on real, recorded data before it is designed, everywhere the number is used. (the lock, the commit check)
 3. **One branch at a time.** A further worktree is refused while two are unfinished. (the lock)
 4. **One build at a time on the machine**, through the queue. (the lock)

@@ -24,8 +24,8 @@ def judge(added, docs, moves):
         naming = [d for d, t in docs.items() if project.names(t, f)]
         if not naming:
             out.append(f"{f}: no design document names it. Write {project.DESIGNS}/<date>-<name>-design.md with a \"## Design review\" and name {project.short(f)} there.")
-        elif all(missing_answers(docs[d]) for d in naming):
-            gaps = "; ".join(f"{q} ({QUESTIONS[q]})" for q in missing_answers(docs[naming[0]]))
+        elif all(missing_answers(docs[d], d) for d in naming):
+            gaps = "; ".join(f"{q} ({QUESTIONS[q]})" for q in missing_answers(docs[naming[0]], naming[0]))
             out.append(f"{f}: the design review in {naming[0]} does not answer: {gaps}")
     return out
 

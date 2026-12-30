@@ -8,7 +8,7 @@ Act as lead engineer and architect. Before any code for a feature, or a change t
 4. **If the structure carries it,** say so in one line and build. **If it does not,** put the improvement to the user first, with its cost; extend the structure, never work around it.
 5. **Ask what else:** where else is the same true or wrong, and what does this work leave out? What is left out is said to the user before building.
 
-The design is a document with a section `## Design review`, a table of nine rows:
+The design is a document with a section `## Design review`, a table of ten rows:
 
 | Question | The answer says |
 |---|---|
@@ -18,6 +18,7 @@ The design is a document with a section `## Design review`, a table of nine rows
 | Decoupling | what it is given, and which other part's details it knows (none) |
 | One home per fact | what exists already and is used, not copied |
 | The next one | what is edited when the next variant comes |
+| SOLID and patterns | which of the five principles this change touches and how it keeps them; the pattern it uses and the problem that calls for it, or why plain code is enough ([structure.md](structure.md)) |
 | Cleanest way | whether this is it; if not, that the user was asked and what they answered |
 | What else | where else it applies, what is left out and why, and that the user was told |
 | Checked by | who other than its writer read the design, when, and what they found |

@@ -1,6 +1,6 @@
 {
   "name": "resident-architect",
-  "version": "1.1.0",
-  "description": "Resident Architect: software engineering rules for AI coding agents, and the hooks that hold them: rules read, design checked, one build at a time, only tested code lands, no idle stop while work is open.",
+  "version": "1.2.0",
+  "description": "Resident Architect: software engineering rules for AI coding agents, and the hooks that hold them: rules read, a design written first (SOLID, DRY, patterns where they fit), one build at a time, only tested code lands, no idle stop while work is open.",
   "license": "MIT"
 }
