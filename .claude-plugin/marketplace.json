@@ -1,0 +1,13 @@
+{
+  "name": "resident-architect",
+  "owner": {
+    "name": "resident-architect"
+  },
+  "plugins": [
+    {
+      "name": "resident-architect",
+      "source": "./",
+      "description": "Resident Architect: software engineering rules for AI coding agents, and the hooks that hold them: rules read, design checked, one build at a time, only tested code lands, no idle stop while work is open."
+    }
+  ]
+}
